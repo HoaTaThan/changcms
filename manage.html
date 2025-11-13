@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Quản lý URL CMS</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="container">
+    <div id="sidebar">
+      <a class="cms-box manage-link" href="index.html" title="Trang chính">←</a>
+      <div class="cms-box" id="tab-24hStore" onclick="switchTab('24hStore', this)">24h</div>
+      <div class="cms-box" id="tab-CSDD" onclick="switchTab('CSDD', this)">CSDD</div>
+    </div>
+
+    <div id="main">
+      <h1>Quản lý URL</h1>
+
+      <div id="managerInfo" class="hint" style="margin-bottom:10px;"></div>
+
+      <div class="grid-two">
+        <div class="field">
+          <label for="bulkUrls">Thêm URL (nhiều dòng, mỗi dòng một URL)</label>
+          <textarea id="bulkUrls" placeholder="https://...&#10;https://..."></textarea>
+        </div>
+        <div class="field">
+          <label for="bulkCms">Thêm CMS label (nhiều dòng, khớp theo thứ tự với URL — có thể bỏ trống)</label>
+          <textarea id="bulkCms" placeholder="news&#10;product"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button onclick="addUrlsToCurrentTab()">Thêm vào tab hiện tại</button>
+        <button onclick="refreshCurrentTab()">Làm mới</button>
+        <button class="danger" onclick="clearAllInTab()">Xoá sạch tab</button>
+        <button onclick="copyAllConverted()">Copy toàn bộ URL CMS của tab</button>
+        <button class="ok" onclick="exportData()">📤 Xuất dữ liệu</button>
+        <input id="importJson" type="file" accept=".json" onchange="handleImportFile(this)" hidden>
+        <button type="button" onclick="triggerImport()">📥 Nhập dữ liệu</button>
+      </div>
+
+      <table id="managerTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>URL gốc</th>
+            <th>CMS label</th>
+            <th>Ngày lưu</th>
+            <th>URL chỉnh sửa (CMS)</th>
+            <th>Tác vụ</th>
+          </tr>
+        </thead>
+        <tbody id="managerBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    switchTab('24hStore', document.getElementById('tab-24hStore'));
+  </script>
+</body>
+</html>

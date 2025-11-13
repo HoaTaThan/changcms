@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>URL Converter CMS</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="container">
+    <div id="sidebar">
+      <div class="cms-box" id="box-24hStore" onclick="selectCMS('24hStore', this)">24h</div>
+      <div class="cms-box" id="box-CSDD" onclick="selectCMS('CSDD', this)">CSDD</div>
+      <a class="cms-box manage-link" href="manage.html" title="Quản lý">QL</a>
+    </div>
+
+    <div id="main">
+      <h1>URL Converter CMS</h1>
+
+      <div class="field">
+        <label for="inputUrls">Nhập URL (mỗi dòng một URL gốc)</label>
+        <textarea id="inputUrls" placeholder="https://.../bai-viet-abc-n4678.html&#10;https://.../san-pham-xyz-p123.html"></textarea>
+      </div>
+
+      <div class="actions">
+        <button onclick="convertFromInputs()">CHUYỂN ĐỔI</button>
+        <button onclick="copyConverted()">COPY KẾT QUẢ</button>
+      </div>
+
+      <div id="error"></div>
+
+      <div id="resultTableContainer">
+        <table id="resultTable" style="display:none;">
+          <thead>
+            <tr>
+              <th>URL gốc</th>
+              <th>URL chỉnh sửa (CMS)</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+
+      <p class="hint">
+        Quy tắc: URL có cấu trúc như <code class="k">-n[id], -p[id], -ds[id], -sc[id]</code> sẽ tự convert. URL không có cấu trúc sẽ tra trong <b>Manager</b> của CMS đang chọn, không có thì hiển thị <i>Không xác định</i>.
+      </p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
